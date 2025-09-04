@@ -168,11 +168,6 @@ const Dashboard = () => {
             <div className='content'>
                 <main className="main-content">
                <h1>Bienvenid@ "{user.nombreapellido}"</h1>
-
-                
-
-   
-    
                     <div className="filters">
                         <button onClick={() => handleDateFilter('semana')}>
                             <FontAwesomeIcon icon={faCalendarAlt} /> Esta semana
@@ -190,12 +185,8 @@ const Dashboard = () => {
         <span className="value">Total de Clientes: {totalClientes}</span>
     </Link>
 </div>
-
                     </div>
-                    
                     <div className='stats-container'>
-            
-
                         {/* Resumen de movimientos */}
                         <div className="stats">
                             {/* Caja Diaria */}

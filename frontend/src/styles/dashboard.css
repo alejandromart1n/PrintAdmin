@@ -45,6 +45,7 @@
     gap: 6px;
 }
 
+
 .filters button:hover {
     background: linear-gradient(to right, #6fdc79, #2ecc71);
     transform: translateY(-2px);
@@ -71,17 +72,6 @@
     overflow: hidden;
 }
 
-.stat-box::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
-    animation: shimmer 5s infinite linear;
-    z-index: 0;
-}
 
 @keyframes shimmer {
     0% { transform: rotate(0deg); }
@@ -288,7 +278,7 @@ tr:hover {
     padding: 10px 20px;     /* Compacta pero legible */
     min-width: 10px;        /* Ancho mínimo */
     border-radius: 12px;     /* Bordes redondeados */
-    background-color: rgb(187, 0, 0);  /* Verde llamativo */
+    background-color: rgb(235, 57, 57);  /* Verde llamativo */
     color: white;
     font-size: 1.2rem;
     font-weight: bold;
@@ -298,5 +288,5 @@ tr:hover {
 /* Efecto hover moderno */
 .stat-box.clientes:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
