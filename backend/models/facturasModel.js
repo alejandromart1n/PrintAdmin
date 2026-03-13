@@ -22,7 +22,6 @@ const crearFactura = async ({ entrada_id, metodo_pago, notas, creado_por }) => {
     const subtotal = entrada.total;
     const iva = subtotal * 0.16;
     const total = subtotal + iva;
-
     const cliente_id = entrada.id_cliente || null;
     const folio = "FAC-" + Date.now();
 

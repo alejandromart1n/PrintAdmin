@@ -278,7 +278,7 @@ const Dashboard = () => {
                                         <YAxis />
                                         <Tooltip formatter={(value) => `$${value.toFixed(2)}`} />
                                         <Legend />
-                                        <Bar dataKey="entradas" fill="#149A07FF" name="Entradas" />
+                                        <Bar dataKey="entradas" fill="#0b3008ff" name="Entradas" />
                                         <Bar dataKey="salidas" fill="#e74a3b" name="Salidas" />
                                     </BarChart>
                                 </ResponsiveContainer>

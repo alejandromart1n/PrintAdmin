@@ -64,12 +64,14 @@
     background-color: #b32400;
 }
 .admin-message {
-    font-size: 1rem;
-    color: #fff;
+    font-size: 1.2rem;
+    color:#f18989;
     margin-top: 1rem;
-    background-color: rgba(0, 0, 0, 0.4);
-    padding: 0.5rem 1rem;
+    background-color: rgba(248, 209, 209, 0.4);
+    padding: rem 2rem;
     border-radius: 8px;
     font-weight: 500;
+    margin-bottom: 2rem;
+    font-weight:bolder
   }
   

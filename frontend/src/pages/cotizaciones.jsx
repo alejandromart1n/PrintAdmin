@@ -3,7 +3,7 @@ import axios from "axios";
 import VistaPrevia from "../pages/vistapreviacoti";
 import { generarPDF } from "../utils/pdfGenerator";
 import styles from '../styles/Cotizacion.module.css';
-import logo from '../assets/RUZ.png';
+import logo from '../assets/AM LOGOD.png';
 import Swal from 'sweetalert2';
 
 const Cotizacion = () => {

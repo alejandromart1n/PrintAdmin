@@ -4,80 +4,112 @@ export const generarPDF = (cotizaciones, cliente, logo, returnBase64 = false) =>
   const doc = new jsPDF();
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 20;
+  const margin = 25;
   const rowHeight = 10;
 
-  // -----------------------------
-  // Barra superior elegante
-  // -----------------------------
-  doc.setFillColor(102, 0, 0); // rojo más oscuro
-  doc.rect(0, 0, pageWidth, 14, "F");
+  const colors = {
+    primary: [130, 20, 30],
+    secondary: [50, 50, 50],
+    lightGray: [240, 240, 240],
+    tableHeader: [110, 20, 30],
+    tableRowAlt: [250, 250, 250],
+  };
 
-  // -----------------------------
-  // Encabezado corporativo
-  // -----------------------------
+  const fonts = {
+    title: ["helvetica", "bold"],
+    normal: ["helvetica", "normal"],
+    italic: ["helvetica", "italic"],
+    bold: ["helvetica", "bold"],
+  };
+
+  // Barra superior
+  doc.setFillColor(...colors.primary);
+  doc.rect(0, 0, pageWidth, 18, "F");
+
+  // Encabezado
+  doc.setFont(...fonts.title);
   doc.setFontSize(20);
-  doc.setFont("times", "bold");
-  doc.setTextColor(102, 0, 0);
-  doc.text("DISTRIBUIDORA Y SUMINISTROS RUZ S. DE R.L DE C.V", pageWidth / 2, 28, { align: "center" });
+  doc.setTextColor(255, 255, 255);
+  doc.text("DISEÑOS Y PUBLICIDAD AM", pageWidth / 2, 10, { align: "center" });
 
-  // -----------------------------
-  // Logo y contacto mejorado
-  // -----------------------------
-  const infoStartY = 60; // subimos la sección un poco
+  // Logo y contacto
+  const infoStartY = 38;
   const infoSpacing = 6;
+  const logoWidth = 37;
+  const logoHeight = 25;
 
-  // Logo a la izquierda
+  let logoBottomY = infoStartY;
+
   if (logo) {
-    doc.addImage(logo, "PNG", margin, infoStartY - 10, 45, 35);
+    const logoY = infoStartY - 10;
+    doc.addImage(logo, "PNG", margin, logoY, logoWidth, logoHeight);
+    logoBottomY = logoY + logoHeight;
   }
 
-  // Información de contacto a la derecha
-  doc.setFontSize(9);
-  doc.setFont("times", "normal");
-  doc.setTextColor(50, 50, 50);
+  doc.setFont(...fonts.normal);
+  doc.setFontSize(11);
+  doc.setTextColor(...colors.secondary);
 
   const contactX = pageWidth - margin;
-  doc.text("Tel./Fax: (999)984-12-56", contactX, infoStartY, { align: "right" });
-  doc.text("Dirección: Calle 66 No. 622-A x 85 y 87, Centro, Mérida, Yuc.", contactX, infoStartY + infoSpacing, { align: "right" });
-  doc.text("Correo: pabloruz7@hotmail.com / impresosruz@hotmail.com", contactX, infoStartY + infoSpacing * 2, { align: "right" });
+  const contact = [
+    "Tel./Fax: (999) 389-4591",
+    "Calle 66 No. 622-A x 85 y 87, Centro, Mérida, Yucatán",
+    "Correo: impresos.martin@gmail.com",
+  ];
 
-  // Línea separadora más arriba y elegante
-  doc.setDrawColor(180);
-  doc.setLineWidth(0.8);
-  doc.line(margin, infoStartY + infoSpacing * 2 + 4, pageWidth - margin, infoStartY + infoSpacing * 2 + 4);
+  contact.forEach((line, i) =>
+    doc.text(line, contactX, infoStartY + infoSpacing * i, { align: "right" })
+  );
 
-  // -----------------------------
-  // Título Cotización formal
-  // -----------------------------
+  const lastContactY = infoStartY + infoSpacing * (contact.length - 1);
+  const dividerY = Math.max(logoBottomY, lastContactY) + 10;
+
+  doc.setDrawColor(220, 220, 220);
+  doc.setLineWidth(0.5);
+  doc.line(margin, dividerY, pageWidth - margin, dividerY);
+
+  // Título
+  const titleY = Math.max(infoStartY + 40, logoBottomY + 20);
+
+  doc.setFont(...fonts.bold);
   doc.setFontSize(18);
-  doc.setFont("times", "bold");
-  doc.setTextColor(102, 0, 0);
-  doc.text("COTIZACIÓN", pageWidth / 2, infoStartY + 40, { align: "center" });
+  doc.setTextColor(...colors.primary);
+  doc.text("NOTA VENTA", pageWidth / 2, titleY, { align: "center" });
 
+  doc.setFont(...fonts.normal);
   doc.setFontSize(11);
-  doc.setFont("times", "normal");
-  doc.setTextColor(50, 50, 50);
-  doc.text(`Fecha: ${new Date().toLocaleDateString()}`, margin, infoStartY + 53);
-  doc.text(`Cliente: ${cliente || "Desconocido"}`, pageWidth - margin, infoStartY + 53, { align: "right" });
+  doc.setTextColor(...colors.secondary);
 
-  // -----------------------------
-  // Tabla de productos formal
-  // -----------------------------
-  const startY = infoStartY + 68;
+  doc.text(`Fecha: ${new Date().toLocaleDateString()}`, margin, titleY + 12);
+  doc.text(
+    `Cliente: ${cliente || "Desconocido"}`,
+    pageWidth - margin,
+    titleY + 12,
+    { align: "right" }
+  );
 
-  const colWidths = [40, 25, 35, 25, 20, 25]; // Concepto, Cant, Precio Unit, Subtotal, IVA, Total
+  // Tabla
+  const startY = titleY + 28;
+
+  const colWidths = [50, 20, 30, 30, 20, 20];
   const tableWidth = colWidths.reduce((a, b) => a + b, 0);
   const tableStartX = (pageWidth - tableWidth) / 2;
 
-  const headers = ["Concepto", "Cantidad", "Precio Unitario", "Subtotal", "IVA", "Total"];
+  const headers = [
+    "Concepto",
+    "Cantidad",
+    "P. Unitario",
+    "Subtotal",
+    "IVA",
+    "Total",
+  ];
 
-  // Encabezado de tabla
-  doc.setFillColor(102, 0, 0);
+  doc.setFillColor(...colors.tableHeader);
   doc.rect(tableStartX, startY - rowHeight + 2, tableWidth, rowHeight, "F");
-  doc.setFontSize(11);
-  doc.setFont("times", "bold");
+
   doc.setTextColor(255, 255, 255);
+  doc.setFont(...fonts.bold);
+  doc.setFontSize(11);
 
   const colX = colWidths.reduce((acc, w, i) => {
     if (i === 0) acc.push(tableStartX);
@@ -91,78 +123,153 @@ export const generarPDF = (cotizaciones, cliente, logo, returnBase64 = false) =>
     doc.text(text, colX[i] + offset, startY, { align });
   });
 
-  doc.setDrawColor(200);
-  doc.setLineWidth(0.5);
-  doc.line(tableStartX, startY + 1, tableStartX + tableWidth, startY + 1);
+  // Filas
+  doc.setFont(...fonts.normal);
+  doc.setFontSize(11);
+  doc.setTextColor(...colors.secondary);
 
-  // Filas de productos
-  doc.setFontSize(10);
-  doc.setFont("times", "normal");
-  doc.setTextColor(40, 40, 40);
+  let lastY = startY;
 
   cotizaciones.forEach((p, i) => {
-    const posY = startY + (i + 1) * rowHeight;
+    const conceptoWidth = colWidths[0] - 4;
+    const conceptoLines = doc.splitTextToSize(p.concepto, conceptoWidth);
+
+    const rowHeightDynamic = Math.max(
+      rowHeight,
+      conceptoLines.length * 4 + 4
+    );
+
+    const posY = lastY + rowHeightDynamic;
+    lastY = posY;
 
     if (i % 2 === 0) {
-      doc.setFillColor(250, 250, 250);
-      doc.rect(tableStartX, posY - rowHeight + 2, tableWidth, rowHeight, "F");
+      doc.setFillColor(...colors.tableRowAlt);
+      doc.rect(
+        tableStartX,
+        posY - rowHeightDynamic + 2,
+        tableWidth,
+        rowHeightDynamic,
+        "F"
+      );
     }
 
-    const concepto = p.concepto.length > 25 ? p.concepto.substring(0, 22) + "..." : p.concepto;
+    doc.setDrawColor(220, 220, 220);
+    doc.setLineWidth(0.1);
+    doc.line(tableStartX, posY + 2, tableStartX + tableWidth, posY + 2);
+
+    conceptoLines.forEach((line, j) => {
+      const lineY = posY - rowHeightDynamic + 6 + j * 4;
+      doc.text(line, colX[0] + 2, lineY, { align: "left" });
+    });
+
     const values = [
-      concepto,
-      String(p.cantidad),
+      p.cantidad,
       `$${p.precioUnitario}`,
       `$${p.subtotal}`,
-      p.iva ? `$${(p.total - p.subtotal).toFixed(2)}` : "0.00",
-      `$${p.total}`
+      p.iva ? `$${((p.total - p.subtotal) || 0).toFixed(2)}` : "0.00",
+      `$${p.total}`,
     ];
 
     values.forEach((val, idx) => {
-      const align = idx === 0 ? "left" : "right";
-      const offset = align === "left" ? 2 : colWidths[idx] - 2;
-      doc.text(val, colX[idx] + offset, posY, { align });
+      const colIndex = idx + 1;
+      const offset = colWidths[colIndex] - 2;
+
+      const lineY =
+        posY -
+        rowHeightDynamic +
+        6 +
+        (rowHeightDynamic - rowHeight) / 2;
+
+      doc.text(val, colX[colIndex] + offset, lineY, { align: "right" });
     });
   });
 
-  const finalY = startY + (cotizaciones.length + 1) * rowHeight + 6;
+  const finalY = lastY + 10;
 
   // Totales
-  const subtotal = cotizaciones.reduce((acc, p) => acc + parseFloat(p.subtotal), 0);
-  const iva = cotizaciones.reduce((acc, p) => acc + (p.iva ? parseFloat(p.total) - parseFloat(p.subtotal) : 0), 0);
-  const total = cotizaciones.reduce((acc, p) => acc + parseFloat(p.total), 0);
+  const subtotal = cotizaciones.reduce(
+    (a, p) => a + (parseFloat(p.subtotal) || 0),
+    0
+  );
 
-  doc.setFillColor(245, 245, 245);
-  doc.rect(colX[4] - 2, finalY + 6, colWidths[4] + colWidths[5] + 4, 25, "F");
+  const iva = cotizaciones.reduce(
+    (a, p) => a + (p.iva ? p.total - p.subtotal || 0 : 0),
+    0
+  );
 
-  doc.setFontSize(11);
-  doc.setFont("times", "bold");
-  doc.setTextColor(102, 0, 0);
-  doc.text("Subtotal:", colX[4] + colWidths[4] - 2, finalY + 12, { align: "right" });
-  doc.text("IVA (16%):", colX[4] + colWidths[4] - 2, finalY + 20, { align: "right" });
-  doc.text("Total:", colX[4] + colWidths[4] - 2, finalY + 28, { align: "right" });
+  const total = subtotal + iva;
 
-  doc.setFont("times", "normal");
-  doc.setTextColor(40, 40, 40);
-  doc.text(`$${subtotal.toFixed(2)}`, colX[5] + colWidths[5] - 2, finalY + 12, { align: "right" });
-  doc.text(`$${iva.toFixed(2)}`, colX[5] + colWidths[5] - 2, finalY + 20, { align: "right" });
-  doc.text(`$${total.toFixed(2)}`, colX[5] + colWidths[5] - 2, finalY + 28, { align: "right" });
+  doc.setFont(...fonts.bold);
 
-  // Firma elegante
+  const labels = ["Subtotal:", "IVA (16%):", "Total:"];
+  const valuesTotals = [subtotal, iva, total];
+
+  labels.forEach((lbl, i) => {
+    const y = finalY + 12 + i * 8;
+    const isTotal = lbl.includes("Total");
+
+    if (isTotal) {
+      const boxX = colX[4];
+      const boxY = y - 6;
+      const boxWidth = colWidths[4] + colWidths[5];
+      const boxHeight = 8;
+
+      doc.setFillColor(255, 255, 255);
+      doc.rect(boxX, boxY, boxWidth, boxHeight, "F");
+
+      doc.setDrawColor(130, 20, 30);
+      doc.setLineWidth(0.3);
+      doc.rect(boxX, boxY, boxWidth, boxHeight);
+
+      doc.setFontSize(13);
+      doc.setTextColor(...colors.tableHeader);
+    } else {
+      doc.setFontSize(11);
+      doc.setTextColor(...colors.primary);
+    }
+
+    doc.text(lbl, colX[4] + colWidths[4] - 2, y, { align: "right" });
+
+    doc.setFont(...fonts.normal);
+    doc.setTextColor(...colors.secondary);
+
+    doc.text(
+      `$${valuesTotals[i].toFixed(2)}`,
+      colX[5] + colWidths[5] - 2,
+      y,
+      { align: "right" }
+    );
+
+    doc.setFont(...fonts.bold);
+    doc.setTextColor(...colors.primary);
+  });
+
+  // Firma
+  const firmaY = pageHeight - 30;
+  doc.setFont(...fonts.italic);
   doc.setFontSize(12);
-  doc.setFont("times", "italic");
-  doc.setTextColor(60, 0, 0);
-  doc.text("Atentamente,", pageWidth / 2, finalY + 50, { align: "center" });
+  doc.setTextColor(...colors.primary);
+  doc.text("Atentamente,", pageWidth / 2, firmaY, { align: "center" });
+
+  doc.setFont(...fonts.bold);
   doc.setFontSize(13);
-  doc.setFont("times", "bolditalic");
-  doc.text("Pedro Pablo Ruz", pageWidth / 2, finalY + 60, { align: "center" });
+  doc.text("Ing. Alejandro Martin", pageWidth / 2, firmaY + 10, { align: "center" });
 
-  // Footer profesional
+  // Footer
+  doc.setFont(...fonts.normal);
   doc.setFontSize(8);
-  doc.setFont("times", "normal");
-  doc.setTextColor(120, 120, 120);
-  doc.text("Documento generado por Distribuidora y Suministros RUZ S. DE R.L DE C.V", pageWidth / 2, pageHeight - 10, { align: "center" });
+  doc.setTextColor(...colors.secondary);
+  doc.text(
+    "Documento generado por Impresos Martin sin fines legales",
+    pageWidth / 2,
+    pageHeight - 10,
+    { align: "center" }
+  );
 
-  if (returnBase64) return doc.output("datauristring").split(",")[1];
-  else doc.save(`Cotizacion_${cliente}.pdf`);
+  // Salida
+  if (returnBase64) {
+    return doc.output("datauristring").split(",")[1];
+  } else {
+    doc.save(`Cotizacion_${cliente}.pdf`);
+  }
 };
