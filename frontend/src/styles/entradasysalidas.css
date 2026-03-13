@@ -1,0 +1,397 @@
+.es-container {
+  max-width: 1200px;
+  margin: 5rem auto;
+  padding: 25px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-left: 280px; 
+}
+
+.es-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.es-title {
+  color: #e74c3c;
+  margin-bottom: 10px;
+}
+
+/* Pestañas */
+.es-tabs-container {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.es-tab-button {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e65656;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.es-tab-button:hover {
+  color: #ee4343;
+}
+
+.es-tab-button.es-active {
+  color: #ff0000;
+  border-bottom: 3px solid #ee5143;
+}
+
+/* Contenido */
+.es-content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.es-form-container, .es-list-container {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.es-form-container {
+  flex: 1;
+  min-width: 350px;
+}
+
+.es-list-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Formularios */
+.es-form-title, .es-list-title {
+  margin-bottom: 20px;
+  color: #ee4343;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.es-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.es-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.es-label {
+  font-weight: 600;
+  color: #3b3b3b;
+}
+
+.es-input, .es-select, .es-textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: border 0.3s ease;
+}
+
+.es-input:focus, .es-select:focus, .es-textarea:focus {
+  border-color: #f7cccc;
+  outline: none;
+}
+
+.es-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.es-form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.es-form-row .es-form-group {
+  flex: 1;
+}
+
+.es-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.es-submit-button {
+  background-color: #ff5353;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  flex: 1;
+}
+
+.es-submit-button:hover {
+  background-color: #d43a3a;
+}
+
+.es-cancel-button {
+  background-color: #028732;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.es-cancel-button:hover {
+  background-color: #087205;
+}
+
+/* Tablas */
+.es-table-responsive {
+  overflow-x: auto;
+}
+
+.es-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.es-table th {
+  background-color: #5e5e5e;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.es-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.es-table tr:hover {
+  background-color: #dfdfdf;
+}
+
+/* Miniaturas estilo historias de Instagram */
+.es-table td .es-thumbnail {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  border: 2px solid #ff5353;
+}
+
+.es-table td .es-thumbnail:hover {
+  transform: scale(1.1);
+}
+
+/* Badges de estado */
+.es-estado-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  text-transform: capitalize;
+}
+
+.es-estado-badge.pendiente {
+  background-color: #f81e1e;
+}
+
+.es-estado-badge.completado {
+  background-color: #ffc36a;
+}
+
+/* Botones de acción */
+.es-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.es-edit-button, .es-delete-button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.es-edit-button {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.es-edit-button:hover {
+  background-color: #45a049;
+}
+
+.es-delete-button {
+  background-color: #f44336;
+  color: white;
+}
+
+.es-delete-button:hover {
+  background-color: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .es-content-section {
+    flex-direction: column;
+  }
+  
+  .es-form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .es-form-container, .es-list-container {
+    width: 100%;
+  }
+}
+
+/* Modal */
+/* Reemplaza TODO el bloque del modal por este */
+.es-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;              /* ← visible */
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;              /* un poco más alto por si acaso */
+}
+
+.es-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.es-modal-content img {
+  width: auto;
+  max-width: 88vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.es-modal-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Evidencias */
+.es-evidencia-modal {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+}
+
+.es-input:disabled,
+.es-select:disabled,
+.es-textarea:disabled {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+
+.es-pagination {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.es-page-button {
+  padding: 10px 18px;       /* botones más grandes */
+  font-size: 16px;          /* texto más grande */
+  border: 1px solid #c94c4c; /* borde rojo */
+  border-radius: 6px;
+  background-color: white;
+  color: #c94c4c;           /* texto rojo */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.es-page-button:hover {
+  background-color: #c94c4c; /* fondo rojo al pasar el mouse */
+  color: white;              /* texto blanco al pasar el mouse */
+}
+
+.es-page-button.active {
+  background-color: #c94c4c; /* botón activo rojo */
+  color: white;              /* texto blanco */
+  border-color: #c94c4c;
+}
+
+.es-facturar-directo {
+  background: #f5f7fa;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.es-facturar-button {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.es-facturar-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
